@@ -2,6 +2,7 @@ import { Router } from "express";
 import { body,  } from "express-validator"
 import { createAccount, getUser, login } from "./handlers";
 import { handleInput } from "./middleware/validations";
+import { authenticate } from "./middleware/auth";
 
 const router = Router()
 
@@ -37,5 +38,7 @@ createAccount)
 handleInput,
 login)
 
-router.get("/user",  getUser);
+
+router.get("/user",authenticate , getUser);
+
 export default router;

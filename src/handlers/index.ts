@@ -1,5 +1,5 @@
 import {Request, Response} from "express";
-
+import jwt from "jsonwebtoken";
 import User from "../models/User";
 import { checkPassword, hashPassword } from "../utils/auth";
 import slugify from "slugify";
@@ -57,7 +57,7 @@ export const login = async(req: Request, res:Response) => {
         return res.status(404).json({error:error.message});
     }
 
-    //*Comprobar el password
+    //*Comprobar el password   y el user.password es el de la bd 
     const isPasswordCorrect = await checkPassword(password, user.password);
     //*Si el password es incorrecto retornamos un error
     if(!isPasswordCorrect){
@@ -76,11 +76,8 @@ export const login = async(req: Request, res:Response) => {
 
 
 export const getUser = async(req : Request, res : Response) => {
-    const bearer = req.headers.authorization
-    if(!bearer){
-        const error = new Error("No estas autorizado")
-        return res.status(401).json({error:error.message})
-    }
+    console.log("Desde getUser");
+    //*Aqui cargarmos el req.user que cargamos en el middleware
+    res.json(req.user);
+    
 }
-
-7.18
